@@ -2,7 +2,7 @@ package domain
 
 import "time"
 
-// User represents a user from external services
+// User represents a user from external services.
 type User struct {
 	ID          string `json:"id"`
 	Username    string `json:"username"`
@@ -15,7 +15,7 @@ type User struct {
 	Service     string `json:"service"`
 }
 
-// Repository represents a GitHub repository
+// Repository represents a GitHub repository.
 type Repository struct {
 	ID          int       `json:"id"`
 	Name        string    `json:"name"`
@@ -32,7 +32,7 @@ type Repository struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
-// Guild represents a Discord guild
+// Guild represents a Discord guild.
 type Guild struct {
 	ID          string    `json:"id"`
 	Name        string    `json:"name"`
@@ -42,7 +42,7 @@ type Guild struct {
 	CreatedAt   time.Time `json:"created_at"`
 }
 
-// HTBProfile represents a HackTheBox user profile
+// HTBProfile represents a HackTheBox user profile.
 type HTBProfile struct {
 	ID           int    `json:"id"`
 	Name         string `json:"name"`
@@ -58,7 +58,50 @@ type HTBProfile struct {
 	Country      string `json:"country"`
 }
 
-// APIResponse represents a generic API response
+// NotionExpense represents a single expense from Notion.
+type NotionExpense struct {
+	ID        string  `json:"id"`
+	Name      string  `json:"name"`
+	Category  string  `json:"category"`
+	Detail    string  `json:"detail"`
+	Amount    float64 `json:"amount"`
+	Month     string  `json:"month"`
+	Year      int     `json:"year"`
+	Date      string  `json:"date"`
+	IsIncome  bool    `json:"is_income"`
+	Status    string  `json:"status"`
+	Recurring bool    `json:"recurring"`
+	Notes     string  `json:"notes"`
+}
+
+// NotionBudget represents a monthly budget from Notion.
+type NotionBudget struct {
+	ID         string  `json:"id"`
+	Title      string  `json:"title"`
+	Salary     float64 `json:"salary"`
+	Month      string  `json:"month"`
+	Year       int     `json:"year"`
+	TotalSpent float64 `json:"total_spent"`
+	NetMoney   float64 `json:"net_money"`
+}
+
+// NotionFinanceSummary combines budget and expenses for a month.
+type NotionFinanceSummary struct {
+	Budget          *NotionBudget      `json:"budget"`
+	Expenses        []NotionExpense    `json:"expenses"`
+	TotalByCategory map[string]float64 `json:"total_by_category"`
+	TotalExpenses   float64            `json:"total_expenses"`
+	TotalIncome     float64            `json:"total_income"`
+}
+
+// AggregatedUserData represents combined data from multiple services.
+type AggregatedUserData struct {
+	User         *User        `json:"user"`
+	Repositories []Repository `json:"repositories"`
+	Guilds       []Guild      `json:"guilds"`
+}
+
+// APIResponse represents a generic API response.
 type APIResponse struct {
 	Data  interface{} `json:"data"`
 	Error error       `json:"error,omitempty"`

@@ -1,4 +1,4 @@
-package infrastructure
+package provider
 
 import (
 	"encoding/json"
@@ -7,17 +7,17 @@ import (
 	"time"
 
 	"api-aggregator/internal/domain"
-	"api-aggregator/pkg/shared"
+	"api-aggregator/internal/shared"
 )
 
-// DiscordClient implements the DiscordService interface for Discord API
+// DiscordClient implements the domain.DiscordService port for the Discord API.
 type DiscordClient struct {
 	token  string
 	client *http.Client
 	logger *shared.Logger
 }
 
-// NewDiscordClient creates a new Discord API client
+// NewDiscordClient creates a new Discord API client.
 func NewDiscordClient(token string, logger *shared.Logger) *DiscordClient {
 	return &DiscordClient{
 		token: token,
@@ -28,7 +28,7 @@ func NewDiscordClient(token string, logger *shared.Logger) *DiscordClient {
 	}
 }
 
-// discordUserResponse maps the Discord API user response
+// discordUserResponse maps the Discord API user response.
 type discordUserResponse struct {
 	ID            string `json:"id"`
 	Username      string `json:"username"`
@@ -37,7 +37,7 @@ type discordUserResponse struct {
 	Discriminator string `json:"discriminator"`
 }
 
-// discordGuildResponse maps the Discord API guild response
+// discordGuildResponse maps the Discord API guild response.
 type discordGuildResponse struct {
 	ID          string `json:"id"`
 	Name        string `json:"name"`
@@ -46,7 +46,7 @@ type discordGuildResponse struct {
 	MemberCount int    `json:"approximate_member_count"`
 }
 
-// GetUserByID fetches a Discord user's basic info and avatar by user ID
+// GetUserByID fetches a Discord user's basic info and avatar by user ID.
 func (d *DiscordClient) GetUserByID(userID string) (*domain.User, error) {
 	url := fmt.Sprintf("https://discord.com/api/v10/users/%s", userID)
 
@@ -74,7 +74,7 @@ func (d *DiscordClient) GetUserByID(userID string) (*domain.User, error) {
 	}, nil
 }
 
-// GetGuildByID fetches guild data from Discord API
+// GetGuildByID fetches guild data from the Discord API.
 func (d *DiscordClient) GetGuildByID(guildID string) (*domain.Guild, error) {
 	url := fmt.Sprintf("https://discord.com/api/v10/guilds/%s?with_counts=true", guildID)
 
@@ -91,7 +91,7 @@ func (d *DiscordClient) GetGuildByID(guildID string) (*domain.Guild, error) {
 	}, nil
 }
 
-// makeRequest performs an HTTP GET request to the Discord API
+// makeRequest performs an authenticated HTTP GET request to the Discord API.
 func (d *DiscordClient) makeRequest(url string, v interface{}) error {
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {

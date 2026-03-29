@@ -1,4 +1,4 @@
-package infrastructure
+package provider
 
 import (
 	"encoding/json"
@@ -8,19 +8,19 @@ import (
 	"time"
 
 	"api-aggregator/internal/domain"
-	"api-aggregator/pkg/shared"
+	"api-aggregator/internal/shared"
 )
 
 const htbBase = "https://labs.hackthebox.com"
 
-// HTBClient implements the HTBService interface
+// HTBClient implements the domain.HTBService port for the HackTheBox API.
 type HTBClient struct {
 	token  string
 	client *http.Client
 	logger *shared.Logger
 }
 
-// NewHTBClient creates a new HackTheBox API client
+// NewHTBClient creates a new HackTheBox API client.
 func NewHTBClient(token string, logger *shared.Logger) *HTBClient {
 	return &HTBClient{
 		token: token,
@@ -57,15 +57,15 @@ type htbProfileResponse struct {
 	} `json:"profile"`
 }
 
-// GetProfile fetches the authenticated user's full HTB profile
+// GetProfile fetches the authenticated user's full HTB profile.
 func (h *HTBClient) GetProfile() (*domain.HTBProfile, error) {
-	// Step 1: get user ID from /user/info
+	// Step 1: get user ID from /user/info.
 	var info htbUserInfoResponse
 	if err := h.makeRequest("/api/v4/user/info", &info); err != nil {
 		return nil, fmt.Errorf("HTB user/info: %w", err)
 	}
 
-	// Step 2: get full profile with ID
+	// Step 2: get full profile with the resolved ID.
 	var p htbProfileResponse
 	if err := h.makeRequest(fmt.Sprintf("/api/v4/user/profile/basic/%d", info.Info.ID), &p); err != nil {
 		return nil, fmt.Errorf("HTB profile/basic: %w", err)
@@ -92,7 +92,7 @@ func (h *HTBClient) GetProfile() (*domain.HTBProfile, error) {
 	}, nil
 }
 
-// makeRequest performs an HTTP GET request to the HTB API
+// makeRequest performs an authenticated HTTP GET request to the HTB API.
 func (h *HTBClient) makeRequest(path string, v interface{}) error {
 	req, err := http.NewRequest("GET", htbBase+path, nil)
 	if err != nil {

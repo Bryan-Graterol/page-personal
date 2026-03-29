@@ -1,0 +1,73 @@
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(159,239,0,0.35); }
+  50%       { box-shadow: 0 0 0 8px rgba(159,239,0,0); }
+}
+
+/* Elements start invisible; JS adds the trigger class */
+.anim {
+  opacity: 0;
+}
+.anim.run {
+  animation: fadeUp 0.55s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.anim-down.run {
+  animation: slideDown 0.45s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.anim-fade.run {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:       #4f8ef7;
+  --blue-dark:  #3b6fd4;
+  --indigo:     #6366f1;
+  --text:       #0f172a;
+  --text-muted: #64748b;
+  --border:     #e2e8f0;
+  --card:       #ffffff;
+  --card-shadow: 0 4px 28px rgba(99, 102, 241, 0.09);
+  --radius:     18px;
+  --radius-sm:  10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: linear-gradient(145deg, #dbeafe 0%, #e0e7ff 45%, #ede9fe 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── LAYOUT ─── */
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}

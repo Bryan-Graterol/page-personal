@@ -1,4 +1,4 @@
-package infrastructure
+package provider
 
 import (
 	"encoding/base64"
@@ -10,17 +10,17 @@ import (
 	"time"
 
 	"api-aggregator/internal/domain"
-	"api-aggregator/pkg/shared"
+	"api-aggregator/internal/shared"
 )
 
-// GitHubClient implements the UserService interface for GitHub API
+// GitHubClient implements the domain.UserService port for the GitHub API.
 type GitHubClient struct {
 	token  string
 	client *http.Client
 	logger *shared.Logger
 }
 
-// NewGitHubClient creates a new GitHub API client
+// NewGitHubClient creates a new GitHub API client.
 func NewGitHubClient(token string, logger *shared.Logger) *GitHubClient {
 	return &GitHubClient{
 		token: token,
@@ -31,7 +31,7 @@ func NewGitHubClient(token string, logger *shared.Logger) *GitHubClient {
 	}
 }
 
-// githubUserResponse maps the GitHub API user response
+// githubUserResponse maps the GitHub API user response.
 type githubUserResponse struct {
 	ID          int    `json:"id"`
 	Login       string `json:"login"`
@@ -43,14 +43,14 @@ type githubUserResponse struct {
 	PublicRepos int    `json:"public_repos"`
 }
 
-// githubOwnerResponse maps the owner field inside a repo response
+// githubOwnerResponse maps the owner field inside a repo response.
 type githubOwnerResponse struct {
 	ID        int    `json:"id"`
 	Login     string `json:"login"`
 	AvatarURL string `json:"avatar_url"`
 }
 
-// githubRepoResponse maps the GitHub API repository response
+// githubRepoResponse maps the GitHub API repository response.
 type githubRepoResponse struct {
 	ID          int                 `json:"id"`
 	Name        string              `json:"name"`
@@ -67,7 +67,7 @@ type githubRepoResponse struct {
 	UpdatedAt   time.Time           `json:"updated_at"`
 }
 
-// GetUserByUsername fetches user data from GitHub API
+// GetUserByUsername fetches user data from the GitHub API.
 func (g *GitHubClient) GetUserByUsername(username string) (*domain.User, error) {
 	url := fmt.Sprintf("https://api.github.com/users/%s", username)
 
@@ -89,7 +89,7 @@ func (g *GitHubClient) GetUserByUsername(username string) (*domain.User, error) 
 	}, nil
 }
 
-// GetUserRepositories fetches user repositories from GitHub API
+// GetUserRepositories fetches user repositories from the GitHub API.
 func (g *GitHubClient) GetUserRepositories(username string) ([]domain.Repository, error) {
 	url := fmt.Sprintf("https://api.github.com/users/%s/repos?per_page=100&sort=updated", username)
 
@@ -125,7 +125,7 @@ func (g *GitHubClient) GetUserRepositories(username string) ([]domain.Repository
 	return repos, nil
 }
 
-// githubReadmeResponse maps the GitHub API readme response
+// githubReadmeResponse maps the GitHub API readme response.
 type githubReadmeResponse struct {
 	Content  string `json:"content"`
 	Encoding string `json:"encoding"`
@@ -142,7 +142,7 @@ var (
 	reMultiNL   = regexp.MustCompile(`\n{2,}`)
 )
 
-// GetRepoReadme fetches the README of a repo and returns a plain-text preview
+// GetRepoReadme fetches the README of a repo and returns a plain-text preview.
 func (g *GitHubClient) GetRepoReadme(owner, repo string) (string, error) {
 	url := fmt.Sprintf("https://api.github.com/repos/%s/%s/readme", owner, repo)
 
@@ -155,7 +155,7 @@ func (g *GitHubClient) GetRepoReadme(owner, repo string) (string, error) {
 		return "", fmt.Errorf("unsupported encoding: %s", raw.Encoding)
 	}
 
-	// Decode base64 (GitHub adds newlines in the encoded content)
+	// Decode base64 (GitHub adds newlines in the encoded content).
 	decoded, err := base64.StdEncoding.DecodeString(strings.ReplaceAll(raw.Content, "\n", ""))
 	if err != nil {
 		return "", err
@@ -163,7 +163,7 @@ func (g *GitHubClient) GetRepoReadme(owner, repo string) (string, error) {
 
 	text := string(decoded)
 
-	// Strip markdown and HTML noise
+	// Strip markdown and HTML noise.
 	text = reMDCode.ReplaceAllString(text, "")
 	text = reMDBadge.ReplaceAllString(text, "")
 	text = reMDImage.ReplaceAllString(text, "")
@@ -174,7 +174,7 @@ func (g *GitHubClient) GetRepoReadme(owner, repo string) (string, error) {
 	text = reMultiNL.ReplaceAllString(text, "\n")
 	text = strings.TrimSpace(text)
 
-	// Find first non-empty paragraph
+	// Return the first non-empty paragraph.
 	for _, para := range strings.Split(text, "\n") {
 		para = strings.TrimSpace(para)
 		if len(para) > 20 {
@@ -188,7 +188,7 @@ func (g *GitHubClient) GetRepoReadme(owner, repo string) (string, error) {
 	return "", nil
 }
 
-// makeRequest performs an HTTP GET request to the GitHub API
+// makeRequest performs an authenticated HTTP GET request to the GitHub API.
 func (g *GitHubClient) makeRequest(url string, v interface{}) error {
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {

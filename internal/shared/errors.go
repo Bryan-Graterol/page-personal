@@ -10,7 +10,7 @@ var (
 	ErrInvalidInput = errors.New("invalid input")
 )
 
-// APIError represents an API error
+// APIError represents an API error.
 type APIError struct {
 	Message string
 	Code    int
@@ -20,7 +20,7 @@ func (e APIError) Error() string {
 	return e.Message
 }
 
-// NewAPIError creates a new API error
+// NewAPIError creates a new API error.
 func NewAPIError(message string, code int) *APIError {
 	return &APIError{
 		Message: message,
