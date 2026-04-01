@@ -66,40 +66,9 @@ func (m *MockHTBClient) GetProfile() (*domain.HTBProfile, error) {
 	}, nil
 }
 
-// MockNotionClient is a mock implementation of NotionService.
-type MockNotionClient struct{}
-
-func (m *MockNotionClient) GetCurrentBudget() (*domain.NotionBudget, error) {
-	return &domain.NotionBudget{
-		ID:     "test-budget",
-		Title:  "Marzo / 2026",
-		Salary: 2000,
-		Month:  "Marzo",
-		Year:   2026,
-	}, nil
-}
-
-func (m *MockNotionClient) GetExpensesByMonth(month string, year int) ([]domain.NotionExpense, error) {
-	return []domain.NotionExpense{
-		{ID: "1", Name: "Arriendo", Category: "Arriendo", Amount: 500, Month: month, Year: year},
-	}, nil
-}
-
-func (m *MockNotionClient) GetFinanceSummary(month string, year int) (*domain.NotionFinanceSummary, error) {
-	return &domain.NotionFinanceSummary{
-		Budget: &domain.NotionBudget{Salary: 2000, Month: month, Year: year},
-		Expenses: []domain.NotionExpense{
-			{Name: "Arriendo", Category: "Arriendo", Amount: 500},
-		},
-		TotalByCategory: map[string]float64{"Arriendo": 500},
-		TotalExpenses:   500,
-		TotalIncome:     0,
-	}, nil
-}
-
 func TestService_GetAggregatedUserData(t *testing.T) {
 	logger := shared.NewLogger()
-	svc := NewService(&MockGitHubClient{}, &MockDiscordClient{}, &MockHTBClient{}, &MockNotionClient{}, logger)
+	svc := NewService(&MockGitHubClient{}, &MockDiscordClient{}, &MockHTBClient{}, logger)
 
 	data, err := svc.GetAggregatedUserData("testuser")
 	if err != nil {
@@ -121,7 +90,7 @@ func TestService_GetAggregatedUserData(t *testing.T) {
 
 func TestService_GetDiscordUser(t *testing.T) {
 	logger := shared.NewLogger()
-	svc := NewService(&MockGitHubClient{}, &MockDiscordClient{}, &MockHTBClient{}, &MockNotionClient{}, logger)
+	svc := NewService(&MockGitHubClient{}, &MockDiscordClient{}, &MockHTBClient{}, logger)
 
 	user, err := svc.GetDiscordUser("123456789")
 	if err != nil {

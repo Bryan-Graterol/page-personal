@@ -52,22 +52,12 @@
           </svg>
           <span class="nav-text">HTB</span>
         </a>
-        <a href="#finance" class="nav-link" data-nav="finance">
-          <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M4 4a2 2 0 0 0-2 2v1h16V6a2 2 0 0 0-2-2H4z"/>
-            <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM4 13a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm5-1a1 1 0 1 0 0 2h1a1 1 0 1 0 0-2H9z" clip-rule="evenodd"/>
-          </svg>
-          <span class="nav-text">FINANCE</span>
-        </a>
       </nav>
     </div>
   </header>
 
   <!-- ─── MAIN ─── -->
   <main>
-
-    <!-- ─── PUBLIC SECTIONS ─── -->
-    <div id="public-sections">
 
     <!-- HOME: HERO -->
     <section id="home" class="section">
@@ -176,20 +166,8 @@
       </div>
     </section>
 
-    </div><!-- /public-sections -->
-
-    <!-- ─── SEPARADOR: SECCIONES PUBLICAS -> PRIVADAS ─── -->
-    <div class="sections-divider">
-      <div class="divider-line"></div>
-      <span class="divider-label">PRIVADO</span>
-      <div class="divider-line"></div>
-    </div>
-
-    <!-- ─── PRIVATE SECTIONS ─── -->
-    <div id="private-sections">
-
     <!-- HACK THE BOX -->
-    <section id="htb" class="section" data-private="true">
+    <section id="htb" class="section">
       <div class="wrap">
         <div class="section-header">
           <p class="section-eyebrow">HACK THE BOX</p>
@@ -200,7 +178,6 @@
         <div id="htb-content" class="section-content">
         <div class="htb-card card anim">
 
-          <!-- Header -->
           <div class="htb-header">
             <div class="htb-brand">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="#9fef00">
@@ -217,7 +194,6 @@
             </div>
           </div>
 
-          <!-- Stats grid -->
           <div class="htb-stats-grid">
             <div class="htb-stat-item">
               <span id="htb-points" class="htb-stat-num" data-target="0">0</span>
@@ -252,85 +228,6 @@
           </div>
 
         </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINANCE (Notion) -->
-    <section id="finance" class="section" data-private="true">
-      <div class="wrap">
-        <div class="section-header">
-          <p class="section-eyebrow">CONTROL FINANCIERO</p>
-          <button class="collapse-btn" data-target="finance-content" aria-label="Minimizar">
-            <svg class="collapse-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-          </button>
-        </div>
-        <div id="finance-content" class="section-content">
-
-          <!-- Budget summary card -->
-          <div class="finance-card card anim">
-            <div class="finance-header">
-              <div class="finance-brand">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                </svg>
-                <span class="finance-brand-name">Notion Finance</span>
-              </div>
-              <div class="finance-period">
-                <select id="finance-month" class="finance-select"></select>
-                <select id="finance-year" class="finance-select"></select>
-              </div>
-            </div>
-
-            <!-- Summary stats -->
-            <div class="finance-stats-grid">
-              <div class="finance-stat-item finance-stat-salary">
-                <span id="fin-salary" class="finance-stat-num">--</span>
-                <span class="finance-stat-label">Sueldo</span>
-              </div>
-              <div class="finance-stat-item finance-stat-spent">
-                <span id="fin-spent" class="finance-stat-num">--</span>
-                <span class="finance-stat-label">Total Gastado</span>
-              </div>
-              <div class="finance-stat-item finance-stat-net">
-                <span id="fin-net" class="finance-stat-num">--</span>
-                <span class="finance-stat-label">Dinero Neto</span>
-              </div>
-              <div class="finance-stat-item finance-stat-income">
-                <span id="fin-income" class="finance-stat-num">--</span>
-                <span class="finance-stat-label">Otros Ingresos</span>
-              </div>
-            </div>
-
-            <!-- Category breakdown -->
-            <div class="finance-categories">
-              <p class="finance-sub-title">Desglose por Categoria</p>
-              <div id="fin-categories" class="finance-cat-grid">
-                <div class="skeleton-card" style="height:60px;border-radius:10px;"></div>
-              </div>
-            </div>
-
-            <!-- Expenses table -->
-            <div class="finance-expenses">
-              <p class="finance-sub-title">Gastos del Mes</p>
-              <div class="finance-table-wrap">
-                <table class="finance-table" id="fin-table">
-                  <thead>
-                    <tr>
-                      <th>Gasto</th>
-                      <th>Categoria</th>
-                      <th>Importe</th>
-                      <th>Estado</th>
-                    </tr>
-                  </thead>
-                  <tbody id="fin-table-body">
-                    <tr><td colspan="4" class="finance-loading">Cargando datos...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -409,18 +306,6 @@
             </div>
 
             <div class="built-item">
-              <div class="built-icon" style="background:#00000015;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#000000">
-                  <path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.046-.747.327-.747.934zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952l1.448.327s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V8.881L8.41 8.788c-.093-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.14c-.093-.513.28-.886.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/>
-                </svg>
-              </div>
-              <div class="built-info">
-                <span class="built-name">Notion API</span>
-                <span class="built-desc">Control financiero</span>
-              </div>
-            </div>
-
-            <div class="built-item">
               <div class="built-icon" style="background:#6366f120;">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="#6366f1">
                   <path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/>
@@ -437,8 +322,6 @@
         </div>
       </div>
     </section>
-
-    </div><!-- /private-sections -->
 
   </main>
 

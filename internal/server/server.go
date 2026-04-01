@@ -24,9 +24,8 @@ func New(cfg *config.Config, logger *shared.Logger) *Server {
 	githubClient := provider.NewGitHubClient(cfg.GitHubToken, logger)
 	discordClient := provider.NewDiscordClient(cfg.DiscordToken, logger)
 	htbClient := provider.NewHTBClient(cfg.HTBToken, logger)
-	notionClient := provider.NewNotionClient(cfg.NotionToken, cfg.NotionBudgetDBID, logger)
 
-	svc := service.NewService(githubClient, discordClient, htbClient, notionClient, logger, cfg.AuthPassword)
+	svc := service.NewService(githubClient, discordClient, htbClient, logger)
 	h := handler.New(svc, logger)
 
 	router := mux.NewRouter()

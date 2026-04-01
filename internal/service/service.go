@@ -10,20 +10,16 @@ type Service struct {
 	githubClient  domain.UserService
 	discordClient domain.DiscordService
 	htbClient     domain.HTBService
-	notionClient  domain.NotionService
 	logger        *shared.Logger
-	authPassword  string
 }
 
 // NewService creates a new application service.
-func NewService(githubClient domain.UserService, discordClient domain.DiscordService, htbClient domain.HTBService, notionClient domain.NotionService, logger *shared.Logger, authPassword string) *Service {
+func NewService(githubClient domain.UserService, discordClient domain.DiscordService, htbClient domain.HTBService, logger *shared.Logger) *Service {
 	return &Service{
 		githubClient:  githubClient,
 		discordClient: discordClient,
 		htbClient:     htbClient,
-		notionClient:  notionClient,
 		logger:        logger,
-		authPassword:  authPassword,
 	}
 }
 
@@ -78,24 +74,4 @@ func (s *Service) GetDiscordGuild(guildID string) (*domain.Guild, error) {
 // GetHTBProfile gets the authenticated user's HackTheBox profile.
 func (s *Service) GetHTBProfile() (*domain.HTBProfile, error) {
 	return s.htbClient.GetProfile()
-}
-
-// GetNotionBudget gets the current month's budget from Notion.
-func (s *Service) GetNotionBudget() (*domain.NotionBudget, error) {
-	return s.notionClient.GetCurrentBudget()
-}
-
-// GetNotionExpenses gets expenses for a given month and year from Notion.
-func (s *Service) GetNotionExpenses(month string, year int) ([]domain.NotionExpense, error) {
-	return s.notionClient.GetExpensesByMonth(month, year)
-}
-
-// GetNotionFinanceSummary gets a combined finance summary for a given month.
-func (s *Service) GetNotionFinanceSummary(month string, year int) (*domain.NotionFinanceSummary, error) {
-	return s.notionClient.GetFinanceSummary(month, year)
-}
-
-// GetAuthPassword returns the authentication password.
-func (s *Service) GetAuthPassword() string {
-	return s.authPassword
 }

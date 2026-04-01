@@ -58,42 +58,6 @@ type HTBProfile struct {
 	Country      string `json:"country"`
 }
 
-// NotionExpense represents a single expense from Notion.
-type NotionExpense struct {
-	ID        string  `json:"id"`
-	Name      string  `json:"name"`
-	Category  string  `json:"category"`
-	Detail    string  `json:"detail"`
-	Amount    float64 `json:"amount"`
-	Month     string  `json:"month"`
-	Year      int     `json:"year"`
-	Date      string  `json:"date"`
-	IsIncome  bool    `json:"is_income"`
-	Status    string  `json:"status"`
-	Recurring bool    `json:"recurring"`
-	Notes     string  `json:"notes"`
-}
-
-// NotionBudget represents a monthly budget from Notion.
-type NotionBudget struct {
-	ID         string  `json:"id"`
-	Title      string  `json:"title"`
-	Salary     float64 `json:"salary"`
-	Month      string  `json:"month"`
-	Year       int     `json:"year"`
-	TotalSpent float64 `json:"total_spent"`
-	NetMoney   float64 `json:"net_money"`
-}
-
-// NotionFinanceSummary combines budget and expenses for a month.
-type NotionFinanceSummary struct {
-	Budget          *NotionBudget      `json:"budget"`
-	Expenses        []NotionExpense    `json:"expenses"`
-	TotalByCategory map[string]float64 `json:"total_by_category"`
-	TotalExpenses   float64            `json:"total_expenses"`
-	TotalIncome     float64            `json:"total_income"`
-}
-
 // AggregatedUserData represents combined data from multiple services.
 type AggregatedUserData struct {
 	User         *User        `json:"user"`

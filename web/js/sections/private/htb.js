@@ -34,7 +34,7 @@ function renderHTB(profile) {
 
 export const HTB = new Section({
   id: 'htb',
-  group: 'private',
+  group: 'public',
   async load() {
     try {
       const htb = await apiFetch('/api/htb/profile');

@@ -3,8 +3,6 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
-	"strconv"
-	"time"
 
 	"api-aggregator/internal/service"
 	"api-aggregator/internal/shared"
@@ -118,38 +116,6 @@ func (h *Handler) GetHTBProfile(w http.ResponseWriter, r *http.Request) {
 	h.respondJSON(w, profile, http.StatusOK)
 }
 
-// GetNotionFinanceSummary handles GET /api/notion/finance?month=Marzo&year=2026
-func (h *Handler) GetNotionFinanceSummary(w http.ResponseWriter, r *http.Request) {
-	h.logger.Info("Handling Notion finance summary request")
-
-	now := time.Now()
-	month := r.URL.Query().Get("month")
-	yearStr := r.URL.Query().Get("year")
-
-	if month == "" {
-		months := []string{
-			"", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-			"Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
-		}
-		month = months[now.Month()]
-	}
-
-	year := now.Year()
-	if yearStr != "" {
-		if parsed, err := strconv.Atoi(yearStr); err == nil {
-			year = parsed
-		}
-	}
-
-	summary, err := h.service.GetNotionFinanceSummary(month, year)
-	if err != nil {
-		h.handleError(w, err, http.StatusInternalServerError)
-		return
-	}
-
-	h.respondJSON(w, summary, http.StatusOK)
-}
-
 // GetAggregatedData handles GET /api/aggregate/{username}
 func (h *Handler) GetAggregatedData(w http.ResponseWriter, r *http.Request) {
 	vars := mux.Vars(r)
@@ -177,24 +143,4 @@ func (h *Handler) respondJSON(w http.ResponseWriter, data interface{}, status in
 func (h *Handler) handleError(w http.ResponseWriter, err error, status int) {
 	h.logger.Error("API Error: " + err.Error())
 	h.respondJSON(w, map[string]string{"error": err.Error()}, status)
-}
-
-// VerifyAuth handles POST /api/auth/verify
-func (h *Handler) VerifyAuth(w http.ResponseWriter, r *http.Request) {
-	var req struct {
-		Password string `json:"password"`
-	}
-
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		h.handleError(w, err, http.StatusBadRequest)
-		return
-	}
-
-	expectedPassword := h.service.GetAuthPassword()
-	if expectedPassword == "" || req.Password == expectedPassword {
-		h.respondJSON(w, map[string]bool{"valid": true}, http.StatusOK)
-		return
-	}
-
-	h.respondJSON(w, map[string]bool{"valid": false}, http.StatusUnauthorized)
 }

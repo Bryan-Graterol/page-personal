@@ -6,9 +6,6 @@ import "net/http"
 func (s *Server) registerRoutes() {
 	api := s.router.PathPrefix("/api").Subrouter()
 
-	// Auth endpoints
-	api.HandleFunc("/auth/verify", s.handler.VerifyAuth).Methods("POST")
-
 	// GitHub endpoints
 	api.HandleFunc("/github/user/{username}", s.handler.GetGitHubUser).Methods("GET")
 	api.HandleFunc("/github/user/{username}/repos", s.handler.GetGitHubRepos).Methods("GET")
@@ -20,9 +17,6 @@ func (s *Server) registerRoutes() {
 
 	// HackTheBox endpoints
 	api.HandleFunc("/htb/profile", s.handler.GetHTBProfile).Methods("GET")
-
-	// Notion endpoints
-	api.HandleFunc("/notion/finance", s.handler.GetNotionFinanceSummary).Methods("GET")
 
 	// Aggregated endpoint
 	api.HandleFunc("/aggregate/{username}", s.handler.GetAggregatedData).Methods("GET")

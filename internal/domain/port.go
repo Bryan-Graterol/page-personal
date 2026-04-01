@@ -18,13 +18,6 @@ type HTBService interface {
 	GetProfile() (*HTBProfile, error)
 }
 
-// NotionService defines the port for Notion operations.
-type NotionService interface {
-	GetCurrentBudget() (*NotionBudget, error)
-	GetExpensesByMonth(month string, year int) ([]NotionExpense, error)
-	GetFinanceSummary(month string, year int) (*NotionFinanceSummary, error)
-}
-
 // AggregatorService defines the port for aggregating data from multiple services.
 type AggregatorService interface {
 	GetAggregatedUserData(username string) (*AggregatedUserData, error)
