@@ -310,6 +310,89 @@
   transform: translateY(-1px);
 }
 
+/* ─── CV BUTTON ─── */
+.cv-pill {
+  background: linear-gradient(135deg, var(--blue), var(--indigo));
+  color: #fff !important;
+}
+.cv-pill:hover {
+  background: linear-gradient(135deg, var(--blue-dark), var(--indigo));
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ─── CERT GRID ─── */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.cert-card {
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--card-shadow);
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.18s, box-shadow 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(99, 102, 241, 0.13);
+}
+
+.cert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cert-org-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cert-org {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.cert-year {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.cert-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.cert-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
 /* ─── GITHUB CARD ─── */
 .github-card {
   padding: 26px 30px;

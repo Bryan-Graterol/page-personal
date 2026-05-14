@@ -26,20 +26,6 @@ export function countUp(el, target, duration = 1400) {
   requestAnimationFrame(tick);
 }
 
-// Trigger countUp for HTB stats when section enters viewport
-export function initHTBCounters() {
-  const section = document.getElementById('htb');
-  if (!section) return;
-  const observer = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    document.querySelectorAll('.htb-stat-num[data-target]').forEach(el => {
-      countUp(el, parseInt(el.dataset.target) || 0);
-    });
-    observer.unobserve(section);
-  }, { threshold: 0.2 });
-  observer.observe(section);
-}
-
 // ── SCROLLSPY NAV ────────────────────────────────────────────────────────────
 export function initScrollSpy(sectionIds) {
   const links    = document.querySelectorAll('.nav-link[data-nav]');

@@ -58,29 +58,14 @@
   .finance-categories { padding: 14px 18px; }
   .finance-expenses { padding: 14px 18px 18px; }
 
-  /* HTB header: brand + identity en misma fila, country abajo */
-  .htb-header {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 14px 18px;
-  }
-  .htb-identity {
-    flex: 1;
-    min-width: 0;
-  }
-  .htb-country-wrap {
-    width: 100%;
-  }
+  /* Cert grid: 1 columna */
+  .certs-grid { grid-template-columns: 1fr; }
 
-  /* HTB stats: 2 columnas */
-  .htb-stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .htb-stat-item:nth-child(3n) { border-right: 1px solid #2a3a52; }
-  .htb-stat-item:nth-child(2n) { border-right: none; }
-  .htb-stat-item:nth-child(5),
-  .htb-stat-item:nth-child(6) { border-bottom: none; }
-  .htb-stat-item:nth-child(4) { border-bottom: 1px solid #2a3a52; }
-  .htb-stat-num { font-size: 22px; }
-  .htb-stat-item { padding: 18px 12px; }
+  /* Academy header: columna */
+  .academy-header { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 18px; }
+  .academy-stats-row { padding: 16px 18px; }
+  .academy-modules { padding: 14px 18px 18px; }
+  .academy-stat-num { font-size: 22px; }
 }
 
 /* Moviles pequenos */
