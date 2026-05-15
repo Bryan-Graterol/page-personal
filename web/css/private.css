@@ -1,115 +1,150 @@
-/* ─── HACK THE BOX ─── */
-.htb-card {
+/* ─── HTB ACADEMY ─── */
+.academy-card {
   background: linear-gradient(135deg, #111927 0%, #1a2535 100%);
   overflow: hidden;
   border: 1px solid #2a3a52;
 }
 
-.htb-header {
+.academy-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   padding: 20px 26px;
   border-bottom: 1px solid #2a3a52;
+  flex-wrap: wrap;
 }
 
-.htb-brand {
+.academy-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 12px;
 }
 
-.htb-brand-name {
-  font-size: 14px;
+.academy-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.academy-brand-name {
+  font-size: 15px;
   font-weight: 700;
   color: #9fef00;
   letter-spacing: 0.3px;
 }
 
-.htb-identity {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.htb-username {
-  font-size: 15px;
-  font-weight: 700;
-  color: #a4b1cd;
-}
-
-.htb-rank-badge {
-  padding: 2px 10px;
-  border-radius: 20px;
+.academy-brand-sub {
   font-size: 11px;
-  font-weight: 700;
-  border: 1px solid currentColor;
-}
-
-.htb-country-wrap {
-  flex-shrink: 0;
-}
-
-.htb-country {
-  font-size: 12px;
   color: #4a5568;
 }
 
-.htb-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
+.academy-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba(159, 239, 0, 0.1);
+  color: #9fef00;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(159, 239, 0, 0.25);
+  transition: background 0.18s, border-color 0.18s;
+  flex-shrink: 0;
 }
 
-.htb-stat-item {
+.academy-profile-btn:hover {
+  background: rgba(159, 239, 0, 0.18);
+  border-color: rgba(159, 239, 0, 0.5);
+}
+
+/* Stats row */
+.academy-stats-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px 26px;
+  border-bottom: 1px solid #2a3a52;
+}
+
+.academy-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  padding: 22px 16px;
-  border-right: 1px solid #2a3a52;
-  border-bottom: 1px solid #2a3a52;
-  transition: background 0.2s;
+  gap: 4px;
 }
 
-.htb-stat-item:nth-child(3n) {
-  border-right: none;
-}
-
-.htb-stat-item:nth-child(4),
-.htb-stat-item:nth-child(5),
-.htb-stat-item:nth-child(6) {
-  border-bottom: none;
-}
-
-.htb-stat-item:hover {
-  background: rgba(159,239,0,0.04);
-}
-
-.htb-stat-num {
+.academy-stat-num {
   font-size: 26px;
   font-weight: 800;
   color: #9fef00;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.5px;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.htb-blood {
-  color: #ef4444;
-}
-
-.htb-stat-label {
+.academy-stat-label {
   font-size: 10.5px;
   font-weight: 600;
   color: #4a5568;
   letter-spacing: 0.4px;
   text-transform: uppercase;
+  text-align: center;
+}
+
+/* Modules list */
+.academy-modules {
+  padding: 18px 26px 22px;
+}
+
+.academy-modules-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4a5568;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.academy-module-item {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #1e2d40;
+}
+
+.academy-module-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.academy-module-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(159, 239, 0, 0.12);
+  border: 1px solid rgba(159, 239, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #9fef00;
+}
+
+.academy-module-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: #a4b1cd;
+  min-width: 0;
+}
+
+.academy-module-year {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a5568;
+  flex-shrink: 0;
 }
 
 /* ─── BUILT WITH ─── */

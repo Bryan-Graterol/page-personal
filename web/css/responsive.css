@@ -22,7 +22,7 @@
   .hero-bio { max-width: 100%; }
   .hero-avatar { width: 90px; height: 90px; }
 
-  /* Hero stats: pasar a fila horizontal */
+  /* Hero stats: fila horizontal */
   .hero-stats-col {
     flex-direction: row;
     border-left: none;
@@ -41,46 +41,15 @@
   /* Repos: 1 columna */
   .repos-grid { grid-template-columns: 1fr; }
 
-  /* Built with: 2 columnas */
+  /* Cert grid: 1 columna */
+  .certs-grid { grid-template-columns: 1fr; }
+
+  /* Langs grid: 2 columnas */
+  .langs-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Built with */
   .built-stack { grid-template-columns: repeat(2, 1fr); }
   .built-card { padding: 18px 14px; }
-
-  /* Finance: 2 columnas en stats */
-  .finance-stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .finance-stat-item:nth-child(2) { border-right: none; }
-  .finance-stat-item:nth-child(1),
-  .finance-stat-item:nth-child(2) { border-bottom: 1px solid #334155; }
-  .finance-stat-item:nth-child(3),
-  .finance-stat-item:nth-child(4) { border-bottom: none; }
-  .finance-stat-item:nth-child(4) { border-right: none; }
-  .finance-header { flex-direction: column; gap: 10px; align-items: flex-start; }
-  .finance-cat-grid { grid-template-columns: 1fr; }
-  .finance-categories { padding: 14px 18px; }
-  .finance-expenses { padding: 14px 18px 18px; }
-
-  /* HTB header: brand + identity en misma fila, country abajo */
-  .htb-header {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 14px 18px;
-  }
-  .htb-identity {
-    flex: 1;
-    min-width: 0;
-  }
-  .htb-country-wrap {
-    width: 100%;
-  }
-
-  /* HTB stats: 2 columnas */
-  .htb-stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .htb-stat-item:nth-child(3n) { border-right: 1px solid #2a3a52; }
-  .htb-stat-item:nth-child(2n) { border-right: none; }
-  .htb-stat-item:nth-child(5),
-  .htb-stat-item:nth-child(6) { border-bottom: none; }
-  .htb-stat-item:nth-child(4) { border-bottom: 1px solid #2a3a52; }
-  .htb-stat-num { font-size: 22px; }
-  .htb-stat-item { padding: 18px 12px; }
 }
 
 /* Moviles pequenos */
@@ -95,6 +64,9 @@
 
   /* Hero */
   .hero-role { font-size: 9.5px; letter-spacing: 0.8px; }
+
+  /* Langs grid: 1 columna */
+  .langs-grid { grid-template-columns: 1fr; }
 }
 
 /* Pantallas muy pequenas */
