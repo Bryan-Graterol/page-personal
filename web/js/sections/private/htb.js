@@ -6,16 +6,22 @@ import { initHTBCounters } from '../../ui.js';
 
 // ── RENDER: HTB ──────────────────────────────────────────────────────────────
 function renderHTB(profile) {
+  const nameEl = document.getElementById('htb-name');
+  if (!nameEl) return;
+
   const rankStyle = HTB_RANK_COLORS[profile.rank] || { color: '#9fef00', bg: '#9fef0022' };
 
-  document.getElementById('htb-name').textContent    = profile.name;
-  document.getElementById('htb-country').textContent = profile.country || '';
+  nameEl.textContent = profile.name;
+  const countryEl = document.getElementById('htb-country');
+  if (countryEl) countryEl.textContent = profile.country || '';
 
   const rankEl = document.getElementById('htb-rank');
-  rankEl.textContent = profile.rank;
-  rankEl.style.color = rankStyle.color;
-  rankEl.style.background = rankStyle.bg;
-  rankEl.style.borderColor = rankStyle.color;
+  if (rankEl) {
+    rankEl.textContent = profile.rank;
+    rankEl.style.color = rankStyle.color;
+    rankEl.style.background = rankStyle.bg;
+    rankEl.style.borderColor = rankStyle.color;
+  }
 
   // Set data-target for animated counters
   const stats = {
@@ -42,7 +48,8 @@ export const HTB = new Section({
       initHTBCounters();
     } catch (err) {
       console.error('HTB error:', err);
-      document.getElementById('htb-name').textContent = 'No disponible';
+      const nameEl = document.getElementById('htb-name');
+      if (nameEl) nameEl.textContent = 'No disponible';
     }
   }
 });
